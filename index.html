@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My Life">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>My Life ❤️‍🩹</title>
+  <style>
+    :root{--bg:#090909;--panel:#151515;--panel2:#1d1b16;--gold:#d6ad55;--gold2:#f0d58c;--muted:#aaa39a;--white:#f5f2eb;--line:#373126;--danger:#d97878}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+    button,input,textarea{font:inherit} button{cursor:pointer}
+    .app{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(26px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 14px}
+    .brand{font-size:21px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--gold)}
+    .sub{color:var(--muted);font-size:12px;margin-top:4px}
+    .goldline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+    .screen{display:none;padding:18px 0 24px}.screen.active{display:block}
+    h1{font-size:23px;margin:4px 0 7px}.lead{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.7}
+    .hero{background:linear-gradient(135deg,#211b10,#111 70%);border:1px solid #5c4927;border-radius:20px;padding:20px;margin:10px 0 20px}
+    .hero small{color:var(--gold2)} .hero strong{display:block;font-size:22px;margin:8px 0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:right;color:var(--white);min-height:116px;transition:.15s}
+    .tile:active,.btn:active{transform:scale(.98)} .tile .ico{font-size:26px;color:var(--gold);display:block;margin-bottom:12px}.tile b{display:block;font-size:15px}.tile small{color:var(--muted);font-size:11px;display:block;margin-top:6px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .muted{color:var(--muted)} .gold{color:var(--gold2)} .big{font-size:27px;font-weight:800;color:var(--gold2)}
+    .prayer{display:flex;align-items:center;justify-content:space-between;padding:13px 2px;border-bottom:1px solid #302b22}.prayer:last-child{border:0}
+    .check{accent-color:var(--gold);width:21px;height:21px}
+    .btn{background:var(--gold);color:#17130b;border:0;border-radius:12px;padding:11px 14px;font-weight:750}
+    .btn.secondary{background:#29251d;color:var(--gold2);border:1px solid #62502e}.btn.danger{background:#3a2020;color:#f0b0b0}
+    .btn.small{padding:7px 10px;font-size:12px}.btn.full{width:100%;margin-top:10px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    input,textarea{width:100%;background:#0e0e0e;border:1px solid #51442a;border-radius:11px;color:var(--white);padding:12px;outline:none}
+    textarea{min-height:105px;resize:vertical;line-height:1.7}
+    label{display:block;color:var(--muted);font-size:12px;margin:12px 0 7px}
+    .counter{text-align:center;padding:25px 10px}.count{font-size:64px;font-weight:800;color:var(--gold2);line-height:1.2}
+    .tap{width:150px;height:150px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle,#292113,#111);color:var(--gold2);font-size:19px;font-weight:800;margin:16px auto;display:grid;place-items:center;box-shadow:0 0 30px #d6ad5520}
+    .listitem{padding:13px 0;border-bottom:1px solid #302b22}.listitem:last-child{border:0}
+    .empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:13px}
+    .navback{display:inline-flex;align-items:center;gap:7px;color:var(--gold2);background:none;border:0;padding:4px 0 14px}
+    .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#17150f;border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;font-size:22px;color:var(--gold2);margin-top:7px}
+    .note{font-size:11px;color:var(--muted);line-height:1.7}.footer{text-align:center;color:#70695d;font-size:10px;padding:22px 0 8px}
+    .search{margin-bottom:12px}.hidden{display:none!important}
+    @media(min-width:600px){.app{padding-left:24px;padding-right:24px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><div class="brand">My Life <span>❤️‍🩹</span></div><div class="sub">خطوة صغيرة كل يوم</div></div>
+    <div style="color:var(--gold);font-size:22px">✦</div>
+  </header>
+  <div class="goldline"></div>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero"><small>اهلا بيك</small><strong>ابدأ يومك بالقرب من ربنا</strong><div class="sub">كل خطوة خير ليها قيمة</div></div>
+      <div class="grid">
+        <button class="tile" onclick="show('prayers')"><span class="ico">☪</span><b>متتبع الصلاة</b><small>صلوات النهارده</small></button>
+        <button class="tile" onclick="show('qada')"><span class="ico">◷</span><b>قضاء الصلوات</b><small>متابعة اللي عليك</small></button>
+        <button class="tile" onclick="show('tasbeeh')"><span class="ico">۞</span><b>السبحة الإلكترونية</b><small>تسبيحك وذكرك</small></button>
+        <button class="tile" onclick="show('duas')"><span class="ico">✧</span><b>أدعيتي</b><small>الأدعية المحفوظة</small></button>
+        <button class="tile" onclick="show('stats')"><span class="ico">▥</span><b>إحصائياتي</b><small>تقدمك وأرقامك</small></button>
+        <button class="tile" onclick="show('settings')"><span class="ico">⚙</span><b>الإعدادات</b><small>تخصيص التطبيق</small></button>
+      </div>
+    </section>
+
+    <section id="prayers" class="screen">
+      <button class="navback" onclick="show('home')">→ الرئيسية</button>
+      <h1>متتبع الصلاة</h1><p class="lead" id="todayLabel"></p>
+      <div class="card"><div class="row"><b>صلوات اليوم</b><span class="gold" id="prayerProgress">0 من 5</span></div><div id="prayerList"></div></div>
+      <p class="note">علّم الصلاة بعد ما تصليها. لو فاتتك صلاة بعد خروج وقتها، سجلها من صفحة قضاء الصلوات عشان تضاف للرصيد.</p>
+    </section>
+
+    <section id="qada" class="screen">
+      <button class="navback" onclick="show('home')">→ الرئيسية</button>
+      <h1>قضاء الصلوات</h1><p class="lead">سجل الصلوات اللي قضيتها، ويتخصم العدد من رصيد كل صلاة.</p>
+      <div class="hero"><small>إجمالي الصلوات المتبقية</small><strong id="qadaTotal">—</strong><div class="sub">الأرقام قابلة للتعديل من الإعدادات</div></div>
+      <div id="qadaList"></div>
+      <div class="card">
+        <b>تسجيل صلاة فاتتك</b><p class="note">استخدم ده بعد انتهاء وقت الصلاة لو لم تصلها، عشان تضاف للقضاء.</p>
+        <label>اختار الصلاة</label><select id="missedPrayer"></select>
+        <button class="btn secondary full" onclick="addMissed()">إضافة صلاة فائتة</button>
+      </div>
+    </section>
+
+    <section id="tasbeeh" class="screen">
+      <button class="navback" onclick="show('home')">→ الرئيسية</button>
+      <h1>السبحة الإلكترونية</h1><p class="lead">اختار الذكر أو اكتب ذكرك الخاص.</p>
+      <div class="card">
+        <label>الذكر الحالي</label><select id="dhikrSelect" onchange="changeDhikr()">
+          <option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option value="custom">ذكر مخصص</option>
+        </select>
+        <div id="customDhikrWrap" class="hidden"><label>اكتب الذكر</label><input id="customDhikr" placeholder="اكتب الذكر هنا" oninput="saveCustomDhikr()"></div>
+        <div class="counter"><div class="muted" id="currentDhikr">سبحان الله</div><div class="count" id="tasbeehCount">0</div><button class="tap" onclick="incrementTasbeeh()">سبح</button><div class="actions" style="justify-content:center"><button class="btn secondary" onclick="resetTasbeeh()">تصفير العداد</button></div></div>
+      </div>
+      <div class="card"><div class="row"><span>إجمالي تسبيحاتك</span><b class="gold" id="tasbeehTotal">0</b></div></div>
+    </section>
+
+    <section id="duas" class="screen">
+      <button class="navback" onclick="show('home')">→ الرئيسية</button>
+      <h1>أدعيتي</h1><p class="lead">اجمع الأدعية اللي تحب تحفظها في صفحة واحدة.</p>
+      <div class="card">
+        <label>عنوان الدعاء</label><input id="duaTitle" placeholder="مثلا دعاء التوفيق">
+        <label>نص الدعاء</label><textarea id="duaText" placeholder="اكتب الدعاء هنا..."></textarea>
+        <button class="btn full" onclick="saveDua()">حفظ الدعاء</button>
+        <input id="editingDua" class="hidden">
+      </div>
+      <input class="search" id="duaSearch" placeholder="ابحث في أدعيتك..." oninput="renderDuas()">
+      <div id="duaList"></div>
+    </section>
+
+    <section id="stats" class="screen">
+      <button class="navback" onclick="show('home')">→ الرئيسية</button>
+      <h1>إحصائياتي</h1><p class="lead">ملخص بسيط لتقدمك من وقت استخدام التطبيق.</p>
+      <div class="statgrid">
+        <div class="stat">صلوات سجلتها اليوم<b id="statToday">0 / 5</b></div>
+        <div class="stat">صلوات قضاء أتممتها<b id="statQada">0</b></div>
+        <div class="stat">مجموع التسبيحات<b id="statTasbeeh">0</b></div>
+        <div class="stat">أدعية محفوظة<b id="statDuas">0</b></div>
+      </div>
+      <div class="card"><div class="row"><span>رصيد القضاء المتبقي</span><b class="gold" id="statRemaining">0</b></div></div>
+    </section>
+
+    <section id="settings" class="screen">
+      <button class="navback" onclick="show('home')">→ الرئيسية</button>
+      <h1>الإعدادات</h1><p class="lead">راجع تاريخ بداية الحساب أو عدل رصيد القضاء بنفسك.</p>
+      <div class="card">
+        <label>تاريخ بداية حساب القضاء التقديري</label><input type="date" id="startDate">
+        <button class="btn secondary full" onclick="updateStartDate()">تحديث تاريخ البداية وإعادة حساب الرصيد الأساسي</button>
+        <p class="note">التاريخ الافتراضي 17 نوفمبر 2023 كتقدير مبني على إكمال 15 سنة هجرية، وليس تأكيدا لتاريخ البلوغ. تغيير التاريخ يعيد حساب الرصيد الأساسي وقد يغير أرقامك، لذلك راجع التاريخ قبل الحفظ.</p>
+      </div>
+      <div class="card">
+        <b>تعديل رصيد صلاة يدويًا</b><label>الصلاة</label><select id="editPrayer"></select>
+        <label>الرصيد الجديد</label><input id="editBalance" type="number" min="0" inputmode="numeric">
+        <button class="btn secondary full" onclick="setBalance()">حفظ الرصيد</button>
+      </div>
+      <div class="card">
+        <b>البيانات والخصوصية</b><p class="note">بياناتك محفوظة على نفس الجهاز داخل المتصفح ولا يتم إرسالها لأي خادم. مسح بيانات المتصفح قد يؤدي لفقدانها.</p>
+        <button class="btn danger full" onclick="exportData()">تصدير نسخة احتياطية</button>
+      </div>
+    </section>
+  </main>
+  <div class="footer">My Life ❤️‍🩹 · عبادة وطمأنينة</div>
+</div>
+
+<script>
+const names=['الفجر','الظهر','العصر','المغرب','العشاء'];
+const today=()=>new Date().toLocaleDateString('en-CA');
+const dateDiff=(a,b)=>Math.max(0,Math.floor((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000));
+const defaultStart='2023-11-17';
+let data=JSON.parse(localStorage.getItem('myLifeData')||'null');
+if(!data){
+  const days=dateDiff(defaultStart,today());
+  data={startDate:defaultStart,balances:Object.fromEntries(names.map(n=>[n,days])),prayed:{},tasbeeh:{},tasbeehTotal:0,qadaDone:0,duas:[],missed:0};
+}
+function persist(){localStorage.setItem('myLifeData',JSON.stringify(data));}
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='prayers')renderPrayers();if(id==='qada')renderQada();if(id==='duas')renderDuas();if(id==='stats')renderStats();if(id==='settings')renderSettings();if(id==='tasbeeh')renderTasbeeh();
+}
+function renderPrayers(){
+ document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ const p=data.prayed[today()]||{};
+ document.getElementById('prayerList').innerHTML=names.map(n=>`<div class="prayer"><span>${n}</span><label style="margin:0;display:flex;align-items:center;gap:9px"><span class="muted">${p[n]?'تمت':'لم تسجل'}</span><input class="check" type="checkbox" ${p[n]?'checked':''} onchange="togglePrayer('${n}',this.checked)"></label></div>`).join('');
+ document.getElementById('prayerProgress').textContent=names.filter(n=>p[n]).length+' من 5';
+}
+function togglePrayer(n,v){if(!data.prayed[today()])data.prayed[today()]={};data.prayed[today()][n]=v;persist();renderPrayers();}
+function renderQada(){
+ const total=names.reduce((s,n)=>s+Math.max(0,data.balances[n]||0),0);
+ document.getElementById('qadaTotal').textContent=total.toLocaleString('ar-EG');
+ document.getElementById('qadaList').innerHTML=names.map(n=>`<div class="card"><div class="row"><b>${n}</b><span class="big">${Math.max(0,data.balances[n]||0).toLocaleString('ar-EG')}</span></div><div class="actions"><button class="btn small" onclick="qadaChange('${n}',1)">+ قضاء صلاة</button><button class="btn secondary small" onclick="qadaChange('${n}',-1)">− تسجيل قضاء</button><span class="note" style="align-self:center">زر + يزيد الرصيد عند اكتشاف فائتة · زر − يخصم بعد القضاء</span></div></div>`).join('');
+ document.getElementById('missedPrayer').innerHTML=names.map(n=>`<option>${n}</option>`).join('');
+ document.getElementById('editPrayer').innerHTML=names.map(n=>`<option>${n}</option>`).join('');
+}
+function qadaChange(n,d){
+ if(d<0 && (data.balances[n]||0)<=0)return;
+ if(d<0 && !confirm('تأكيد تسجيل أنك قضيت صلاة '+n+'؟'))return;
+ data.balances[n]=Math.max(0,(data.balances[n]||0)+d);if(d<0)data.qadaDone++;persist();renderQada();
+}
+function addMissed(){const n=document.getElementById('missedPrayer').value;data.balances[n]=(data.balances[n]||0)+1;data.missed++;persist();renderQada();}
+let currentDhikr='سبحان الله';
+function changeDhikr(){const v=document.getElementById('dhikrSelect').value;document.getElementById('customDhikrWrap').classList.toggle('hidden',v!=='custom');currentDhikr=v==='custom'?(data.customDhikr||'ذكر مخصص'):v;renderTasbeeh();}
+function saveCustomDhikr(){data.customDhikr=document.getElementById('customDhikr').value;currentDhikr=data.customDhikr||'ذكر مخصص';persist();renderTasbeeh();}
+function renderTasbeeh(){const v=document.getElementById('dhikrSelect').value;currentDhikr=v==='custom'?(data.customDhikr||'ذكر مخصص'):v;document.getElementById('currentDhikr').textContent=currentDhikr;document.getElementById('customDhikr').value=data.customDhikr||'';document.getElementById('tasbeehCount').textContent=(data.tasbeeh[currentDhikr]||0).toLocaleString('ar-EG');document.getElementById('tasbeehTotal').textContent=(data.tasbeehTotal||0).toLocaleString('ar-EG');}
+function incrementTasbeeh(){data.tasbeeh[currentDhikr]=(data.tasbeeh[currentDhikr]||0)+1;data.tasbeehTotal=(data.tasbeehTotal||0)+1;persist();renderTasbeeh();if(navigator.vibrate)navigator.vibrate(15);}
+function resetTasbeeh(){if(confirm('تصفير عداد الذكر الحالي؟')){data.tasbeeh[currentDhikr]=0;persist();renderTasbeeh();}}
+function saveDua(){
+ const title=document.getElementById('duaTitle').value.trim(),text=document.getElementById('duaText').value.trim(),id=document.getElementById('editingDua').value;
+ if(!text){alert('اكتب نص الدعاء الأول');return;}
+ if(id){const d=data.duas.find(x=>x.id===id);if(d){d.title=title||'دعاء';d.text=text;}}
+ else data.duas.unshift({id:String(Date.now()),title:title||'دعاء',text,fav:false});
+ document.getElementById('duaTitle').value='';document.getElementById('duaText').value='';document.getElementById('editingDua').value='';
+ persist();renderDuas();
+}
+function renderDuas(){
+ const q=(document.getElementById('duaSearch').value||'').trim();
+ const list=data.duas.filter(d=>(d.title+d.text).includes(q));
+ document.getElementById('duaList').innerHTML=list.length?list.map(d=>`<div class="card"><div class="row"><b>${esc(d.title)}</b><button class="btn secondary small" onclick="favoriteDua('${d.id}')">${d.fav?'★':'☆'}</button></div><p style="line-height:1.9;white-space:pre-wrap">${esc(d.text)}</p><div class="actions"><button class="btn secondary small" onclick="editDua('${d.id}')">تعديل</button><button class="btn secondary small" onclick="copyDua('${d.id}')">نسخ</button><button class="btn danger small" onclick="deleteDua('${d.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لسه مفيش أدعية محفوظة</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function favoriteDua(id){const d=data.duas.find(x=>x.id===id);d.fav=!d.fav;persist();renderDuas();}
+function editDua(id){const d=data.duas.find(x=>x.id===id);document.getElementById('duaTitle').value=d.title;document.getElementById('duaText').value=d.text;document.getElementById('editingDua').value=id;window.scrollTo(0,0);}
+function deleteDua(id){if(confirm('تحذف الدعاء ده؟')){data.duas=data.duas.filter(x=>x.id!==id);persist();renderDuas();}}
+function copyDua(id){const d=data.duas.find(x=>x.id===id);navigator.clipboard?.writeText(d.text).then(()=>alert('تم نسخ الدعاء')).catch(()=>alert(d.text));}
+function renderStats(){
+ const p=data.prayed[today()]||{},todayCount=names.filter(n=>p[n]).length;
+ document.getElementById('statToday').textContent=todayCount+' / 5';
+ document.getElementById('statQada').textContent=(data.qadaDone||0).toLocaleString('ar-EG');
+ document.getElementById('statTasbeeh').textContent=(data.tasbeehTotal||0).toLocaleString('ar-EG');
+ document.getElementById('statDuas').textContent=data.duas.length.toLocaleString('ar-EG');
+ document.getElementById('statRemaining').textContent=names.reduce((s,n)=>s+(data.balances[n]||0),0).toLocaleString('ar-EG');
+}
+function renderSettings(){document.getElementById('startDate').value=data.startDate||defaultStart;document.getElementById('editBalance').value=data.balances[document.getElementById('editPrayer').value]||0;}
+function updateStartDate(){
+ const v=document.getElementById('startDate').value;if(!v||v>today()){alert('اختار تاريخ صحيح');return;}
+ if(!confirm('هيتم إعادة حساب الرصيد الأساسي من التاريخ الجديد. هل تريد المتابعة؟'))return;
+ const days=dateDiff(v,today());data.startDate=v;names.forEach(n=>data.balances[n]=days);data.qadaDone=0;persist();alert('تم تحديث الحساب الأساسي');renderSettings();
+}
+function setBalance(){const n=document.getElementById('editPrayer').value,v=Math.max(0,parseInt(document.getElementById('editBalance').value||'0',10));data.balances[n]=v;persist();alert('تم حفظ الرصيد');}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-life-backup.json';a.click();URL.revokeObjectURL(a.href);}
+renderPrayers();renderQada();renderTasbeeh();renderDuas();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+</script>
+</body>
+</html>
